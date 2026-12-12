@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Chatterly — a focused social community." />
+    <title>Chatterly</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="toast-container" aria-live="polite"></div>
+      <main class="auth-shell" id="auth-view">
+        <section class="brand-panel">
+          <div class="brand-mark">C</div>
+          <p class="eyebrow">A CALMER SOCIAL SPACE</p>
+          <h1>Chatterly</h1>
+          <p>Share what matters, find your people, and keep conversations moving.</p>
+          <div class="brand-proof">
+            <span>Simple</span><span>Focused</span><span>Community-first</span>
+          </div>
+        </section>
+        <section class="auth-card">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-auth-mode="login" type="button">Log in</button>
+            <button class="tab" data-auth-mode="register" type="button">Register</button>
+          </div>
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-subtitle">Log in to see what your community is sharing.</p>
+          <form id="auth-form">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" minlength="3" maxlength="20" required />
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="72" required />
+            <button class="primary" id="auth-submit" type="submit">Log in</button>
+          </form>
+          <p class="form-error" id="auth-error" role="alert"></p>
+        </section>
+      </main>
+
+      <div class="app-shell hidden" id="social-view">
+        <header class="topbar">
+          <div class="topbar-brand">
+            <span class="brand-mark small">C</span>
+            <strong>Chatterly</strong>
+          </div>
+          <div class="account">
+            <span class="account-avatar" id="account-avatar">C</span>
+            <span id="current-user"></span>
+            <button id="logout" type="button">Log out</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <aside class="sidebar">
+            <button class="profile-card" id="profile-card" type="button">
+              <span class="profile-avatar" id="profile-avatar">C</span>
+              <div>
+                <strong id="profile-name">@you</strong>
+                <span id="profile-status">Your community profile</span>
+              </div>
+              <div class="profile-mini-stats">
+                <span><b id="profile-posts">0</b> posts</span>
+                <span><b id="profile-followers">0</b> followers</span>
+              </div>
+            </button>
+            <div class="sidebar-heading">
+              <div>
+                <p class="eyebrow">DISCOVER</p>
+                <h2>People</h2>
+              </div>
+              <span class="live-dot" title="Community available"></span>
+            </div>
+            <p>Find a creator and grow your circle.</p>
+            <label class="search-label" for="user-search">Search people</label>
+            <input id="user-search" class="search" type="search" placeholder="Search username..." />
+            <div id="user-list" class="user-list"></div>
+            <div class="followers-section">
+              <div class="section-title">
+                <h3>Followers</h3>
+                <span id="followers-count">0</span>
+              </div>
+              <div id="follower-list" class="follower-list"></div>
+            </div>
+            <div class="sidebar-footer">
+              <span class="live-dot"></span>
+              <span>Community live</span>
+            </div>
+          </aside>
+
+          <section class="feed">
+            <div class="feed-toolbar">
+              <div>
+                <p class="eyebrow">YOUR COMMUNITY</p>
+                <h2>Latest conversations</h2>
+              </div>
+              <div class="feed-filters" aria-label="Feed filter">
+                <button class="active" data-feed-filter="all" type="button">All</button>
+                <button data-feed-filter="following" type="button">Following</button>
+              </div>
+            </div>
+
+            <form class="composer" id="post-form">
+              <div class="composer-profile">
+                <span class="profile-avatar small" id="composer-avatar">C</span>
+                <span>Share with your community</span>
+              </div>
+              <label for="post-content">What is happening?</label>
+              <textarea id="post-content" maxlength="500" rows="3" required></textarea>
+              <div class="composer-footer">
+                <span id="post-count">0 / 500</span>
+                <button class="primary" type="submit">Publish post</button>
+              </div>
+            </form>
+            <div id="feed-error" class="form-error" role="alert"></div>
+            <div id="posts" class="posts"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <div class="profile-modal hidden" id="profile-modal" role="dialog" aria-modal="true">
+      <button class="modal-backdrop" id="profile-backdrop" type="button" aria-label="Close profile"></button>
+      <section class="profile-panel">
+        <button class="modal-close" id="profile-close" type="button" aria-label="Close profile">×</button>
+        <div class="profile-hero">
+          <span class="profile-panel-avatar" id="profile-panel-avatar">C</span>
+          <div>
+            <p class="eyebrow">COMMUNITY PROFILE</p>
+            <h2 id="profile-panel-name">@username</h2>
+            <span id="profile-panel-bio">Member of Chatterly</span>
+          </div>
+          <button class="primary profile-follow" id="profile-follow" type="button">Follow</button>
+        </div>
+        <div class="profile-stats">
+          <span><b id="profile-panel-posts">0</b><small>Posts</small></span>
+          <span><b id="profile-panel-followers">0</b><small>Followers</small></span>
+          <span><b id="profile-panel-following">0</b><small>Following</small></span>
+        </div>
+        <div class="profile-relations">
+          <div>
+            <h3>Followers</h3>
+            <div id="profile-follower-list" class="relation-list"></div>
+          </div>
+          <div>
+            <h3>Following</h3>
+            <div id="profile-following-list" class="relation-list"></div>
+          </div>
+        </div>
+        <div>
+          <h3>Recent posts</h3>
+          <div id="profile-posts" class="profile-posts"></div>
+        </div>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
